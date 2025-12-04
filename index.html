@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resta de Ángulos PWA</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="theme-color" content="#303F9F">
+    
+    <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+
+    <header>
+        <h1> Resta de Ángulos PWA</h1>
+    </header>
+
+    <main>
+        <section id="home-view" class="view active">
+            <h2>Bienvenido</h2>
+            <p>Aprende y practica la resta de ángulos en grados, minutos y segundos.</p>
+            <button onclick="changeView('resta-view')">Iniciar Resta</button>
+            <button onclick="changeView('leaderboard-view')">Ver Puntuaciones (Remotas)</button>
+            <button onclick="changeView('camera-view')">Acceder a Cámara</button>
+            <h3>Resultados Locales (Offline)</h3>
+            <ul id="local-results"></ul>
+        </section>
+
+        <section id="resta-view" class="view">
+            <h2>Calculadora de Resta</h2>
+            <div class="input-group">
+                <h3>Ángulo 1 (Minuendo)</h3>
+                <input type="number" id="g1" placeholder="Grados" min="0">
+                <input type="number" id="m1" placeholder="Minutos" min="0" max="59">
+                <input type="number" id="s1" placeholder="Segundos" min="0" max="59">
+            </div>
+            <div class="input-group">
+                <h3>Ángulo 2 (Sustraendo)</h3>
+                <input type="number" id="g2" placeholder="Grados" min="0">
+                <input type="number" id="m2" placeholder="Minutos" min="0" max="59">
+                <input type="number" id="s2" placeholder="Segundos" min="0" max="59">
+            </div>
+            <button onclick="realizarResta()">Calcular</button>
+            <p id="resultado"></p>
+            <button onclick="changeView('home-view')" class="back-button">Volver</button>
+        </section>
+
+        <section id="leaderboard-view" class="view">
+            <h2>🏆 Puntuaciones Globales</h2>
+            <p>Esta vista simula datos remotos (e.g., de Firebase) para un Leaderboard.</p>
+            <table id="leaderboard-table">
+                <thead>
+                    <tr><th>Nombre</th><th>Puntaje</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Ángel</td><td>150 pts</td></tr>
+                    <tr><td>Sofía</td><td>120 pts</td></tr>
+                </tbody>
+            </table>
+            <button onclick="changeView('home-view')" class="back-button">Volver</button>
+        </section>
+
+        <section id="camera-view" class="view">
+            <h2> Uso de la Cámara</h2>
+            <p>Accede a la cámara para capturar ejercicios de un libro.</p>
+            <button id="enableCamera">Activar Cámara</button>
+            <video id="cameraFeed" autoplay playsinline></video>
+            <button onclick="changeView('home-view')" class="back-button">Volver</button>
+        </section>
+
+    </main>
+    
+    <script src="app.js"></script>
+    <script src="device.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            // Utilizamos 'load' para asegurar que todos los assets principales carguen antes.
+            window.addEventListener('load', () => {
+                // El scope por defecto es la raíz, que es lo que queremos.
+                navigator.serviceWorker.register('/sw.js').then(registration => {
+                    console.log('SW registrado con éxito: ', registration.scope);
+                }).catch(registrationError => {
+                    console.log('Fallo al registrar SW: ', registrationError);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

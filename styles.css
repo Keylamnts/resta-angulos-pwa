@@ -1,0 +1,251 @@
+/* ======================================= */
+/* 1. Reset, Variables y Tipografía Global (Dark Mode) */
+/* ======================================= */
+:root {
+    /* Paleta de Colores Oscuros y Modernos */
+    --primary-color: #556B2F; /* Verde Oliva oscuro para estructura */
+    --accent-color: #20B2AA; /* Verde claro/Turquesa para énfasis y acciones */
+    --background-color: #2F323A; /* Fondo oscuro principal (similar a la captura) */
+    --card-background: #3B4048; /* Fondo de contenedores (Cards) */
+    --text-color: #EAEAEA; /* Texto claro */
+    --input-background: #4A505A; /* Fondo de inputs y áreas de trabajo */
+    --shadow-dark: 0 6px 12px rgba(0, 0, 0, 0.4); /* Sombra intensa para elevación */
+    
+    /* Tipografía y Elementos */
+    --font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --border-radius: 12px; /* Botones y cards muy redondeados */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+/* ======================================= */
+/* 2. Encabezado y Estructura Principal */
+/* ======================================= */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 1.5rem;
+    box-shadow: var(--shadow-dark);
+    text-align: center;
+}
+
+header h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+main {
+    flex-grow: 1;
+    padding: 1.5rem 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.view {
+    /* Estilo de Tarjeta Oscura y Elevada */
+    background-color: var(--card-background);
+    padding: 28px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-dark);
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+.view h2 {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--input-background);
+    padding-bottom: 0.5rem;
+}
+
+/* ======================================= */
+/* 3. Botones (Efecto 3D/Neumórfico y Redondeado) */
+/* ======================================= */
+button {
+    background-color: var(--accent-color);
+    color: var(--background-color); /* Texto en color oscuro */
+    border: none;
+    padding: 15px 25px;
+    margin-top: 20px;
+    border-radius: 50px; /* Botones Píldora */
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+    width: 100%; 
+    /* Sombra para dar efecto de elevación (Neumorfismo adaptado al Dark Mode) */
+    box-shadow: 
+        5px 5px 10px rgba(0, 0, 0, 0.5), 
+        -5px -5px 10px rgba(255, 255, 255, 0.05);
+}
+
+button:hover {
+    background-color: #1AA6A6; 
+    transform: translateY(-2px);
+    box-shadow: 
+        8px 8px 15px rgba(0, 0, 0, 0.6), 
+        -8px -8px 15px rgba(255, 255, 255, 0.1);
+}
+
+.back-button {
+    background-color: var(--input-background); /* Botón de fondo oscuro */
+    color: var(--text-color);
+    box-shadow: 
+        5px 5px 10px rgba(0, 0, 0, 0.5), 
+        -5px -5px 10px rgba(255, 255, 255, 0.1);
+}
+
+.back-button:hover {
+    background-color: #555c69;
+}
+
+/* ======================================= */
+/* 4. Calculadora y Campos de Entrada */
+/* ======================================= */
+.input-group {
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid #4a505a;
+    border-radius: var(--border-radius);
+    background-color: var(--input-background); /* Fondo de input oscuro */
+}
+
+.input-group h3 {
+    margin-bottom: 15px;
+    color: var(--accent-color);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.input-group div {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border: none; 
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    background-color: var(--background-color); /* Fondo de input aún más oscuro */
+    color: var(--accent-color); /* Texto en color de acento */
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.6); /* Sombra interna para profundidad */
+}
+
+/* Resultado destacado */
+#resultado {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-top: 30px;
+    text-align: center;
+    padding: 15px;
+    background: var(--input-background);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--accent-color);
+    box-shadow: var(--shadow-dark);
+}
+
+/* ======================================= */
+/* 5. Resultados y Listas (Home View) */
+/* ======================================= */
+#local-results {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+#local-results li {
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: var(--input-background);
+    border-left: 5px solid var(--accent-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    box-shadow: var(--shadow-light);
+}
+
+/* ======================================= */
+/* 6. Puntuaciones (Tabla) */
+/* ======================================= */
+#leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+#leaderboard-table th, #leaderboard-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #4A505A;
+}
+
+#leaderboard-table th {
+    background-color: #4A505A;
+    font-weight: 700;
+    color: var(--accent-color);
+    border-radius: var(--border-radius) 0 0 var(--border-radius);
+}
+
+#leaderboard-table td {
+    background-color: var(--card-background);
+}
+
+/* ======================================= */
+/* 7. Adaptación a Escritorio (> 600px) */
+/* ======================================= */
+@media (min-width: 600px) {
+    main {
+        padding: 3rem;
+    }
+
+    #home-view button {
+        width: auto;
+        margin-right: 20px;
+        display: inline-block;
+    }
+
+    .input-group {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        justify-content: space-between;
+    }
+
+    .input-group h3 {
+        width: 150px;
+        text-align: left;
+        margin-bottom: 0;
+    }
+
+    .input-group div {
+        flex-grow: 1;
+        gap: 15px;
+    }
+}

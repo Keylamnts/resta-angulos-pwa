@@ -1,0 +1,17 @@
+{
+  "name": "Resta de Ángulos PWA",
+  "short_name": "RestaAngulos",
+  "description": "Calculadora de resta de ángulos en PWA con funciones offline y nativas.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#303F9F",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/assets/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
